@@ -1,5 +1,10 @@
 # Customer Churn Prediction with Git & DVC
 
+![Python](https://img.shields.io/badge/Python-3.x-blue)
+![DVC](https://img.shields.io/badge/Artifact%20Versioning-DVC-13ADC7)
+![Scope](https://img.shields.io/badge/Model-Baseline%20Rule--Based-lightgrey)
+![Focus](https://img.shields.io/badge/Focus-Reproducible%20MLOps-success)
+
 This project demonstrates a reproducible machine learning workflow using Git and Data Version Control (DVC). It shows how datasets, model artifacts, and source code can be versioned independently while maintaining full reproducibility across development environments.
 
 The project uses a synthetic customer churn dataset and a simple rule-based model to demonstrate MLOps best practices rather than advanced machine learning techniques.
@@ -8,6 +13,12 @@ The project uses a synthetic customer churn dataset and a simple rule-based mode
 - Objective: Demonstrate end-to-end reproducibility for an ML project using Git + DVC.
 - Scope: Baseline rule-based churn model (intentionally simple).
 - Outcome: Teammates can clone the repo, run `dvc pull`, and reproduce the same data/model state.
+
+## 30-Second Review
+- What this is: A portfolio-ready MLOps workflow demo for versioning ML data and artifacts.
+- What is versioned: Source code in Git, dataset/model artifacts in DVC.
+- Why it matters: Reproducible onboarding and collaboration with `git clone` + `dvc pull`.
+- What it is not: A production churn model or advanced ML benchmark.
 
 ## Business / ML Problem
 Customer churn prediction helps identify customers who are likely to leave a service, enabling retention strategies.
@@ -70,6 +81,10 @@ dvc pull
 python src/train.py data/raw/customers.csv
 ```
 
+Expected outputs after training:
+- `models/churn_model.pkl`
+- `metrics/results.json`
+
 Optional: regenerate synthetic data before training.
 
 ```bash
@@ -119,16 +134,23 @@ Git is excellent for tracking source code but is not designed to efficiently ver
 DVC complements Git by storing large files separately while keeping lightweight pointer files inside the repository. This allows ML teams to reproduce experiments without bloating Git history.
 
 ## Documentation
+- Docs index: [docs/index.md](docs/index.md)
+- Architecture overview: [docs/architecture.md](docs/architecture.md)
 - DVC workflow details: [docs/dvc_workflow.md](docs/dvc_workflow.md)
 - Recruiter-facing project summary: [docs/project_summary.md](docs/project_summary.md)
+
+## Repository Standards
+- License: [LICENSE](LICENSE)
+- Contribution guide: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Version history: [CHANGELOG.md](CHANGELOG.md)
 
 ## Current Model Metrics
 
 | Metric | Value |
 |---------|------:|
-| Accuracy | 0.682 |
-| Precision | 0.3964 |
-| Recall | 0.4269 |
+| Accuracy | 0.6763 |
+| Precision | 0.3962 |
+| Recall | 0.4511 |
 
 > This baseline model is intentionally simple and exists to demonstrate reproducible ML workflows rather than maximize predictive performance.
 
