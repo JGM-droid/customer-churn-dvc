@@ -1,24 +1,26 @@
-# Data file contents (tracked by DVC, not Git)
-# We ignore specific file types rather than the whole data/ directory
-# so that DVC pointer files (.dvc) can still be tracked by Git
+# Data artifacts (track via DVC metadata, not Git file contents)
 data/**/*.csv
 data/**/*.parquet
 data/**/*.json.gz
 
-# Model files (tracked by DVC)
+# Model artifacts (tracked with DVC)
 models/*.pkl
 models/*.joblib
 models/*.h5
 models/*.pt
 models/*.onnx
 
-# Metrics output
+# Metrics outputs
 metrics/
 
-# Python
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache/compiled files
 __pycache__/
 *.pyc
-.venv/
+*.pyo
 
 # Jupyter
 .ipynb_checkpoints/
@@ -26,5 +28,5 @@ __pycache__/
 # OS
 .DS_Store
 
-# Meta AI Glasses VS Code extension
+# Unrelated local folder
 code/

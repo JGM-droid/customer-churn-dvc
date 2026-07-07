@@ -4,6 +4,11 @@ This project demonstrates a reproducible machine learning workflow using Git and
 
 The project uses a synthetic customer churn dataset and a simple rule-based model to demonstrate MLOps best practices rather than advanced machine learning techniques.
 
+## Recruiter Snapshot
+- Objective: Demonstrate end-to-end reproducibility for an ML project using Git + DVC.
+- Scope: Baseline rule-based churn model (intentionally simple).
+- Outcome: Teammates can clone the repo, run `dvc pull`, and reproduce the same data/model state.
+
 ## Business / ML Problem
 Customer churn prediction helps identify customers who are likely to leave a service, enabling retention strategies.
 
@@ -65,6 +70,12 @@ dvc pull
 python src/train.py data/raw/customers.csv
 ```
 
+Optional: regenerate synthetic data before training.
+
+```bash
+python src/generate_data.py 5000 data/raw/customers.csv
+```
+
 ## Workflow Diagram
 
 ```text
@@ -107,6 +118,10 @@ Git is excellent for tracking source code but is not designed to efficiently ver
 
 DVC complements Git by storing large files separately while keeping lightweight pointer files inside the repository. This allows ML teams to reproduce experiments without bloating Git history.
 
+## Documentation
+- DVC workflow details: [docs/dvc_workflow.md](docs/dvc_workflow.md)
+- Recruiter-facing project summary: [docs/project_summary.md](docs/project_summary.md)
+
 ## Current Model Metrics
 
 | Metric | Value |
@@ -123,3 +138,5 @@ DVC complements Git by storing large files separately while keeping lightweight 
 - Configure an Amazon S3 DVC remote.
 - Add GitHub Actions CI/CD.
 - Add automated testing and data validation.
+
+This repository is a reproducible MLOps workflow demo, not a production churn modeling system.
